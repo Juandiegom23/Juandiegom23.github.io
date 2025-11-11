@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - UNIAJC</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos del formulario */
+        .contacto-container {
+            background-color: #fff;
+            padding: 80px 30px;
+            max-width: 700px;
+            margin: 120px auto;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .contacto-container h2 {
+            text-align: center;
+            color: #0c4ad1;
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #0d0d0d;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0c4ad1;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background-color: #d19c0c;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ab1c15;
+        }
+
+        .mensaje-exito {
+            display: none;
+            text-align: center;
+            color: #0c4ad1;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="menu container">
+        <img class="logo-1" src="images/logo1.png" alt="">
+        <nav class="navbar">
+            <div class="menu-1">
+                <ul>
+                    <li><a href="index.html">INICIO</a></li>
+                    <li><a href="contacto.html" class="active">CONTACTO</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contacto-container">
+            <h2>Contáctanos</h2>
+            <form id="formContacto" method="POST" action="guardar_contacto.php">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Número de celular</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                </div>
+
+                <button type="submit">Enviar</button>
+            </form>
+            <div class="mensaje-exito" id="mensajeExito">
+                ¡Gracias! Será contactado por uno de nuestros asesores en menos de 24 horas.
+            </div>
+        </div>
+    </main>
+
+    <script>
+    const form = document.getElementById('formContacto');
+    const mensajeExito = document.getElementById('mensajeExito');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const datos = new FormData(form);
+
+        const respuesta = await fetch('guardar_contacto.php', {
+            method: 'POST',
+            body: datos
+        });
+
+        const texto = await respuesta.text();
+
+        if (texto.trim() === 'ok') {
+            form.reset();
+            mensajeExito.style.display = 'block';
+        } else {
+            alert("Hubo un error al guardar el mensaje.");
+        }
+    });
+</script>
+
+
+</body>
+</html>
